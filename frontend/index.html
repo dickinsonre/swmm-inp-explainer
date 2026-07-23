@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SWMM .inp Explainer</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header>
+  <h1>SWMM <span class="mono">.inp</span> Explainer</h1>
+  <p class="tag">Deterministic parse + LLM narrative. Drop in a SWMM5 file, get a plain-English model summary.</p>
+</header>
+
+<main>
+  <section class="upload" id="dropzone">
+    <input type="file" id="file" accept=".inp,.txt" hidden />
+    <label for="file" class="btn">Choose .inp file</label>
+    <p class="hint">or drag and drop here</p>
+    <p class="filename" id="filename"></p>
+    <button id="explainBtn" class="btn primary" disabled>Explain</button>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <h2>Summary</h2>
+      <p id="oneLine" class="one-line"></p>
+      <div id="counts" class="counts"></div>
+    </div>
+
+    <div class="card">
+      <h2>Narrative</h2>
+      <p id="narrative"></p>
+    </div>
+
+    <div class="card">
+      <h2>Key components</h2>
+      <table id="components"><thead><tr><th>Component</th><th>Count</th><th>Notes</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>Flagged items</h2>
+      <ul id="flags" class="flags"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Suggested next steps</h2>
+      <ol id="nextSteps"></ol>
+    </div>
+
+    <details class="card">
+      <summary>Raw JSON</summary>
+      <pre id="rawJson"></pre>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Starter repo — parser is deterministic, narrative comes from your configured LLM. Set <code>OPENAI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code> to enable the full narrative.</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

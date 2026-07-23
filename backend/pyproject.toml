@@ -1,0 +1,33 @@
+[project]
+name = "swmm-inp-explainer"
+version = "0.1.0"
+description = "Parse a SWMM5 .inp file and generate an LLM-authored explanation."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Robert Dickinson" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+anthropic = ["anthropic>=0.34"]
+all = ["openai>=1.30", "anthropic>=0.34"]
+dev = ["pytest>=8", "ruff>=0.4", "httpx>=0.27"]
+
+[project.scripts]
+swmm-explain = "app.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

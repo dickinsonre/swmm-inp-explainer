@@ -1,0 +1,112 @@
+[TITLE]
+;;Small urban drainage example for the SWMM .inp Explainer starter repo.
+;;Three subcatchments draining through a short conduit network to a single outfall.
+
+[OPTIONS]
+FLOW_UNITS           CFS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+START_DATE           01/01/2024
+START_TIME           00:00:00
+END_DATE             01/01/2024
+END_TIME             06:00:00
+REPORT_STEP          00:05:00
+WET_STEP             00:05:00
+DRY_STEP             01:00:00
+ROUTING_STEP         0:00:30
+
+[EVAPORATION]
+CONSTANT             0.0
+
+[RAINGAGES]
+;;Name           Format    Interval SCF      Source
+;;-------------- --------- -------- -------- ----------
+RG1              INTENSITY 0:05     1.0      TIMESERIES DesignStorm
+
+[SUBCATCHMENTS]
+;;Name           Rain Gage        Outlet           Area     %Imperv  Width    %Slope   CurbLen
+S1               RG1              J1               2.5      65       400      1.0      0
+S2               RG1              J2               1.8      70       350      1.2      0
+S3               RG1              J3               3.1      55       500      0.8      0
+
+[SUBAREAS]
+;;Subcatchment   N-Imperv   N-Perv     S-Imperv   S-Perv     PctZero    RouteTo
+S1               0.013      0.10       0.05       0.05       25         OUTLET
+S2               0.013      0.10       0.05       0.05       25         OUTLET
+S3               0.013      0.10       0.05       0.05       25         OUTLET
+
+[INFILTRATION]
+;;Subcatchment   MaxRate    MinRate    Decay      DryTime    MaxInfil
+S1               3.0        0.5        4          7          0
+S2               3.0        0.5        4          7          0
+S3               3.0        0.5        4          7          0
+
+[JUNCTIONS]
+;;Name           Elevation  MaxDepth   InitDepth  SurDepth   Aponded
+J1               95.0       4.0        0          0          0
+J2               94.5       4.0        0          0          0
+J3               94.0       4.0        0          0          0
+J4               93.0       5.0        0          0          0
+
+[OUTFALLS]
+;;Name           Elevation  Type       StageData        Gated
+OUT1             90.0       FREE                         NO
+
+[CONDUITS]
+;;Name           From       To         Length     Roughness  InOffset   OutOffset  InitFlow   MaxFlow
+C1               J1         J2         200        0.013      0          0          0          0
+C2               J2         J3         220        0.013      0          0          0          0
+C3               J3         J4         180        0.013      0          0          0          0
+C4               J4         OUT1       150        0.013      0          0          0          0
+
+[XSECTIONS]
+;;Link           Shape        Geom1      Geom2      Geom3      Geom4      Barrels
+C1               CIRCULAR     1.5        0          0          0          1
+C2               CIRCULAR     1.5        0          0          0          1
+C3               CIRCULAR     1.8        0          0          0          1
+C4               CIRCULAR     2.0        0          0          0          1
+
+[TIMESERIES]
+;;Design storm — SCS Type II-ish, 5-min intensities (in/hr)
+DesignStorm      0:00     0.10
+DesignStorm      0:15     0.40
+DesignStorm      0:30     1.20
+DesignStorm      0:45     2.40
+DesignStorm      1:00     3.20
+DesignStorm      1:15     2.10
+DesignStorm      1:30     1.10
+DesignStorm      1:45     0.50
+DesignStorm      2:00     0.20
+
+[REPORT]
+INPUT      NO
+CONTROLS   NO
+SUBCATCHMENTS ALL
+NODES      ALL
+LINKS      ALL
+
+[COORDINATES]
+;;Node           X-Coord    Y-Coord
+J1               100        400
+J2               300        400
+J3               500        400
+J4               700        400
+OUT1             900        400
+
+[VERTICES]
+;;Link           X-Coord    Y-Coord
+
+[POLYGONS]
+;;Subcatchment   X-Coord    Y-Coord
+S1               0          500
+S1               200        500
+S1               200        300
+S1               0          300
+S2               200        500
+S2               400        500
+S2               400        300
+S2               200        300
+S3               400        500
+S3               600        500
+S3               600        300
+S3               400        300
